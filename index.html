@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>STRAND</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+        <div id="hud-left">
+            <span id="score-label">SCORE</span>
+            <span id="score-value">0</span>
+        </div>
+        <div id="hud-center">
+            <span id="level-label">LEVEL 1</span>
+        </div>
+        <div id="hud-right">
+            <span id="health-label">HEALTH</span>
+            <div id="health-bar">
+                <div id="health-fill"></div>
+            </div>
+            <span id="tension-label">TENSION</span>
+            <div id="tension-bar">
+                <div id="tension-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="title-screen" class="overlay">
+        <div class="overlay-content">
+            <h1>STRAND</h1>
+            <p class="tagline">Two nodes. One lethal thread.</p>
+            <div class="controls-info">
+                <p class="control-line"><span class="key">WASD</span> move cyan node</p>
+                <p class="control-line"><span class="key">MOUSE</span> move magenta node</p>
+                <p class="control-line">The strand between them destroys enemies</p>
+                <p class="control-line">Stretch far for power — but don't snap</p>
+            </div>
+            <p class="mobile-note">On mobile: left thumb = cyan, right thumb = magenta</p>
+            <button id="start-btn" class="game-btn">START</button>
+        </div>
+    </div>
+
+    <div id="game-over" class="overlay hidden">
+        <div class="overlay-content">
+            <h1 id="end-title">SEVERED</h1>
+            <p id="end-message">The strand could not hold.</p>
+            <p class="final-score">SCORE: <span id="final-score">0</span></p>
+            <p class="final-level">REACHED LEVEL <span id="final-level">1</span></p>
+            <button id="restart-btn" class="game-btn">RETRY</button>
+        </div>
+    </div>
+
+    <div id="level-banner" class="hidden">
+        <span id="level-banner-text">LEVEL 1</span>
+        <span id="level-banner-sub"></span>
+    </div>
+
+    <div id="win-screen" class="overlay hidden">
+        <div class="overlay-content">
+            <h1>BOUND</h1>
+            <p>The strand endures.</p>
+            <p class="final-score">SCORE: <span id="win-score">0</span></p>
+            <button id="win-restart-btn" class="game-btn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <button id="help-btn">?</button>
+    <div id="help-panel" class="hidden">
+        <button id="help-close">X</button>
+        <h2>STRAND</h2>
+        <p>Control two connected nodes. The elastic strand between them destroys enemies on contact. Stretch the strand to cover more ground, but overextend and it snaps — leaving you vulnerable.</p>
+        <h3>Controls</h3>
+        <p><strong>Desktop:</strong> WASD moves the cyan node. Mouse moves the magenta node.</p>
+        <p><strong>Mobile:</strong> Left thumb drags cyan. Right thumb drags magenta.</p>
+        <h3>Tips</h3>
+        <ul>
+            <li>The strand deals more damage when stretched</li>
+            <li>Collect energy orbs to restore health</li>
+            <li>Each node pulses when enemies get close — keep them near threats</li>
+            <li>Watch the tension meter — if it maxes out, the strand snaps</li>
+        </ul>
+        <p class="credit">Mechanic inspired by PHOGS! (Bit Loom Games) — dual-endpoint stretchy body control.</p>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
